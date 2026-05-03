@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 Піца на Замовлення - Швидка Доставка</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навігація -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">🍕 PizzaHub</div>
+            <button class="cart-toggle" id="cartToggle">
+                🛒 Кошик <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Героїчна секція -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Гарячої Піци за 30 хвилин! 🚀</h1>
+                <p>Найсмачніша піца в твоєму місті з доставкою додому</p>
+                <button class="btn btn-primary" onclick="scrollToMenu()">Переглянути меню</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог меню -->
+    <section class="menu" id="menuSection">
+        <div class="container">
+            <h2>📋 Наше Меню</h2>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Меню буде завантажено JavaScript'ом -->
+                <div class="loading">Завантаження меню...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кошик (бічна панель) -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Ваш Кошик</h2>
+            <button class="close-btn" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Кошик порожній 😢</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Всього:</span>
+                <span id="cartTotal">0 грн</span>
+            </div>
+            <button class="btn btn-primary" id="checkoutBtn" onclick="openCheckoutModal()">Оформити замовлення</button>
+        </div>
+    </div>
+
+    <!-- Модальне вікно для оформлення замовлення -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckoutModal()">✕</button>
+            <h2>📦 Оформити Замовлення</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="name">Ім'я *</label>
+                    <input type="text" id="name" placeholder="Ваше ім'я" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Адреса доставки *</label>
+                    <input type="text" id="address" placeholder="вул. Петра Першого, 42" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" placeholder="+380991234567" required>
+                </div>
+                <div class="order-summary">
+                    <h3>Ваше замовлення:</h3>
+                    <div id="orderItems"></div>
+                    <div class="summary-total">
+                        <strong>Всього до сплати:</strong>
+                        <strong id="summaryTotal">0 грн</strong>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">✅ Підтвердити замовлення</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Сповіщення про успіх -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Адміністраторська панель -->
+    <div class="admin-panel" id="adminPanel">
+        <button class="admin-toggle" onclick="toggleAdminPanel()">👨‍💼</button>
+        <div class="admin-content" id="adminContent">
+            <div class="admin-login" id="adminLogin">
+                <h2>Вхід Адміністратора</h2>
+                <input type="password" id="adminPassword" placeholder="Введіть пароль" />
+                <button class="btn btn-primary" onclick="adminLogin()">Вхід</button>
+            </div>
+            <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+                <h2>📊 Замовлення</h2>
+                <button class="btn btn-secondary" onclick="adminLogout()">Вийти</button>
+                <div id="ordersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 PizzaHub. Всі права захищені. 🍕</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
